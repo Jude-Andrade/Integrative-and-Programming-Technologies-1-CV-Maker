@@ -120,7 +120,6 @@
                 </form>
             </div>
 
-            <?php if ($name && $email && $phone && $job_title): ?>
             <div class="cv-preview-wrapper">
                 <div class="cv-actions">
                     <button onclick="window.print()" class="btn btn-small">Print CV</button>
@@ -128,6 +127,14 @@
                 </div>
 
                 <article class="cv-output" id="cvContent">
+                    <?php if (!$name || !$email || !$phone || !$job_title): ?>
+                    <div style="color: #999; text-align: center; padding: 60px 20px; display: flex; align-items: center; justify-content: center; height: 100%;">
+                        <div>
+                            <p style="font-size: 16px; margin-bottom: 10px; font-weight: 600;">Your CV Preview</p>
+                            <p style="font-size: 13px; color: #999;">Start filling the form to see your CV</p>
+                        </div>
+                    </div>
+                    <?php else: ?>
                     <header class="cv-header">
                         <?php if ($profile_image): ?>
                             <img src="<?php echo htmlspecialchars($profile_image); ?>" alt="Profile Picture" class="cv-photo">
@@ -212,9 +219,9 @@
                         </div>
                     </section>
                     <?php endif; ?>
+                    <?php endif; ?>
                 </article>
             </div>
-            <?php endif; ?>
         </main>
     </div>
 
